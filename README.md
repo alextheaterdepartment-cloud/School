@@ -20,6 +20,18 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Admin configuration
+
+Set `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and `SUPABASE_SERVICE_ROLE_KEY` in `.env.local` and in the hosting provider's environment settings. The service-role key must remain server-only and must never use a `NEXT_PUBLIC_` prefix. The admin Proxy uses the username and password to protect the dashboard and its news-deletion endpoint.
+
+Run `supabase/admin-news-delete.sql` once in the Supabase SQL Editor to grant the server-only role the required news deletion privileges.
+
+Run `supabase/announcements-access.sql` once to grant public read access and server-only write access for announcements.
+
+Run `supabase/auto-delete-old-announcements.sql` once to schedule daily deletion of announcements older than 30 days.
+
+The existing Supabase `anon` policies for settings and news still allow public updates; the server-only endpoints are used for admin news deletion and announcement writes.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

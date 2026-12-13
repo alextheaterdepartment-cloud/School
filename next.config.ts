@@ -15,6 +15,9 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // السطرين دول عشان GitHub Pages
+  output: 'export',
+  images: { unoptimized: true },
 };
 
 export default nextConfig;
