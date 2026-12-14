@@ -22,7 +22,7 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Admin configuration
 
-Set `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and `SUPABASE_SERVICE_ROLE_KEY` in `.env.local` and in the hosting provider's environment settings. The service-role key must remain server-only and must never use a `NEXT_PUBLIC_` prefix. The admin Proxy uses the username and password to protect the dashboard and its news-deletion endpoint.
+The admin dashboard and its API routes are publicly accessible and have no login protection. Do not use this configuration for private or sensitive administration. Set `SUPABASE_SERVICE_ROLE_KEY` in `.env.local` and in the hosting provider's environment settings for server-side admin operations. This key must remain server-only and must never use a `NEXT_PUBLIC_` prefix.
 
 Run `supabase/admin-news-delete.sql` once in the Supabase SQL Editor to grant the server-only role the required news deletion privileges.
 
